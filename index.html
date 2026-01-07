@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>دليل PowerShell لمشروع Sales_Buy — نسخة شاملة</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a30;
+      --muted:#a9b4c8;
+      --text:#eef3ff;
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(167,139,250,.15), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(110,231,255,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      font-family: "Noto Kufi arabic", sans-serif;
+      line-height:1.8;
+    }
+
+    header{
+      padding:28px 18px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .hero{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:.2px;
+    }
+ 
+    h5{
+margin:0;
+      font-size:28px;
+      letter-spacing:.2px;
+color:skyblue;
+    }
+  .mo p{
+      color: #fbbf24;
+    }
+       
+   
+    .subtitle{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .meta{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .chip{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      padding:6px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(110,231,255,.12);
+    }
+
+    main{
+      max-width:1100px;
+      margin:14px auto 60px;
+      padding:0 18px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:16px;
+    }
+    .card footer{
+      color: blanchedalmond;
+    }
+
+
+    @media (max-width: 980px){
+      main{grid-template-columns:1fr}
+      .toc{position:static}
+    }
+ .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  max-height: 80vh;   /* مهم */
+  overflow-y: auto;   /* هذا هو الحل */
+    }
+   
+
+    .toc{
+      position:sticky;
+      top:12px;
+      padding:14px;
+      height:fit-content;
+     
+      
+    }
+    .toc h2{
+      margin:0 0 10px;
+      font-size:16px;
+       color: #34d399;
+
+    }
+    .toc a{
+      display:block;
+      padding:8px 10px;
+      border-radius:12px;
+      text-decoration:none;
+      color:burlywood;
+      border:1px solid transparent;
+      margin-bottom:6px;
+    }
+    .toc a:hover{
+      background:rgba(110,231,255,.06);
+      border-color:rgba(110,231,255,.15);
+      color:var(--text);
+    }
+    .toc small{color:var(--muted)}
+
+    section{
+      padding:18px 18px 10px;
+
+    }
+    section + section{margin-top:12px}
+    
+
+    h2{
+      margin:0 0 10px;
+      font-size:20px;
+      color: rgb(43, 156, 226);
+    }
+    h3{
+      margin:16px 0 8px;
+      font-size:16px;
+      color: #24fbcc;
+
+    }
+
+    p{margin:10px 0;color:var(--text)}
+    ul{margin:8px 0 12px;padding-right:18px}
+    li{margin:6px 0;color:var(--text)}
+
+    .note, .warn, .ok{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      margin:12px 0;
+      color:var(--text);
+      background:rgba(255,255,255,.03);
+    }
+    .ok{border-color:rgba(52,211,153,.25); background:rgba(52,211,153,.07)}
+    .warn{border-color:rgba(251,191,36,.25); background:rgba(251,191,36,.06)}
+    .note{border-color:rgba(110,231,255,.18); background:rgba(110,231,255,.05)}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .badge b{color:var(--text); font-weight:600}
+
+    /* Code blocks: force LTR for commands and English */
+    pre{
+      direction:ltr;
+      text-align:left;
+      background:#0a0f1c;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:12px 12px;
+      overflow:auto;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.2);
+      margin:10px 0 14px;
+    }
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size:13px;
+      color:#e7efff;
+      white-space:pre;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 760px){
+      .grid2{grid-template-columns:1fr}
+    }
+
+    .footer{
+      padding:18px;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      margin-top:12px;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+
+    .kbd{
+      direction:ltr;
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      font-family:ui-monospace, Menlo, Consolas, monospace;
+      font-size:12px;
+      color:var(--text);
+      margin:0 4px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1>دليل PowerShell لمشروع <span style="color:var(--accent)">Sales_Buy</span> — نسخة شاملة</h1>
+      <p class="subtitle">
+        ملف واحد للشرح + أوامر مرتبة + سكربتات جاهزة (نسخ مشروع / فحص برامج / تشغيل بدون Visual Studio / تنظيف خفيف آمن).
+      </p>
+      <div class="meta">
+        <span class="chip"><span class="dot"></span> RTL عربي + LTR للكود تلقائيًا</span>
+        <span class="chip">مناسب للاحتفاظ على فلاشة</span>
+        <span class="chip">يعمل على أي جهاز بنفس البنية</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- TOC -->
+  <aside class="card toc">
+    <h2>المحتويات</h2>
+    <a href="#lesson0">قبل البدء: فلسفة “جهاز تطوير” و “جهاز تشغيل”</a>
+    <a href="#lesson1">درس 1: ما هي PowerShell؟</a>
+    <a href="#lesson2">درس 2: أساسيات المسارات والمتغيرات</a>
+    <a href="#lesson3">درس 3: فحص وجود المشروع وفتح الحل (sln)</a>
+    <a href="#lesson4">درس 4: تشغيل البرنامج بدون Visual Studio</a>
+    <a href="#lesson5">درس 5: فحص SQL Server + خدمة SQLEXPRESS</a>
+    <a href="#lesson6">درس 6: فحص DevExpress (Registry + ملفات DLL)</a>
+    <a href="#lesson7">درس 7: فحص Crystal Reports Runtime</a>
+    <a href="#lesson8">درس 8: تنظيف الجهاز (خفيف وآمن)</a>
+    <a href="#lesson9">سكربت شامل 1: Copy + Check + Run</a>
+    <a href="#lesson10">سكربت شامل 2: Clean + Speed (خفيف)</a>
+    <a href="#lesson11">ملاحظات مهمة (ClickOnce / Signing / نقل على فلاشة)</a>
+    <small>آخر تحديث: يناير 2026</small>
+  </aside>
+
+  <!-- CONTENT -->
+  <div>
+    <section id="lesson0" class="card">
+      <h2>قبل البدء: فلسفة “جهاز تطوير” و “جهاز تشغيل”</h2>
+      <div class="note">
+        <div class="badge"><b>الفكرة:</b> ليس كل جهاز لازم عليه Visual Studio وDevExpress.</div>
+      </div>
+
+      <div class="grid2">
+        <div class="ok">
+          <h3>✅ جهاز التطوير (الأساسي)</h3>
+          <ul>
+            <li>Visual Studio</li>
+            <li>DevExpress (نفس الإصدار المستخدم)</li>
+            <li>Crystal Reports (أدوات + Runtime)</li>
+            <li>SQL Server + SSMS</li>
+            <li>يعمل Build وتعديل كود</li>
+          </ul>
+        </div>
+
+        <div class="warn">
+          <h3>⚠️ جهاز التشغيل (بدون VS)</h3>
+          <ul>
+            <li>تشغيل <b>EXE + DLL</b> فقط</li>
+            <li>Crystal Runtime ضروري للطباعة</li>
+            <li>SQL Server (إذا الداتا محلية)</li>
+            <li>لا تحتاج DevExpress إذا لن تعمل Build</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        إذا فتحت المشروع وعملت <b>Build</b> على جهاز جديد، غالبًا سيطلب DevExpress بنفس الإصدار.
+        أما إذا كنت تريد تشغيل البرنامج فقط، الأفضل تشغيل ملف <span class="kbd">sales_buy.exe</span> مباشرة.
+      </p>
+    </section>
+
+    <section id="lesson1" class="card">
+      <h2>درس 1: ما هي PowerShell؟</h2>
+      <p>
+        PowerShell هي أداة أوامر من Microsoft (لغة + بيئة تشغيل) لإدارة الويندوز:
+        ملفات، خدمات، Registry، برامج… إلخ.
+      </p>
+      <div class="note">
+        <b>قاعدة ذهبية:</b> أي شيء يظهر مثل <span class="kbd">d-----</span> في نتائج الأمر ليس أمرًا للتنفيذ —
+        هذا فقط “عرض” من PowerShell.
+      </div>
+    </section>
+
+    <section id="lesson2" class="card">
+      <h2>درس 2: أساسيات المسارات والمتغيرات</h2>
+      <p>أفضل شيء تستخدمه حتى تعمل على أي جهاز هو متغيرات البيئة:</p>
+
+      <pre><code>$env:USERPROFILE     # مثال: C:\Users\POWER TECH
+$env:TEMP            # مجلد المؤقتات للمستخدم
+</code></pre>
+
+      <p>انتقال لمجلد مشروعك (غيّر فقط الاسم داخل المسار إذا اختلف):</p>
+      <pre><code>cd "$env:USERPROFILE\source\repos\kenzyailla\mojahid-alzaher"</code></pre>
+    </section>
+
+    <section id="lesson3" class="card">
+      <h2>درس 3: فحص وجود المشروع وفتح الحل (sln)</h2>
+
+      <h3>عرض محتويات المجلد</h3>
+      <pre><code>Get-ChildItem</code></pre>
+<h5>ماذا يفعل؟</h5>
+
+<div class="mo">
+<p>يعرض كل الملفات والمجلدات داخل المجلد الحالي.
+
+مثل الأمر القديم dir.</p>
+<h5>متى أستخدمه؟</h5>
+<p>عندما تريد أن تتأكد:
+
+هل sales_buy.sln موجود؟
+
+هل هناك مجلد sales_buy؟
+
+هل أنت في المسار الصحيح أصلًا؟
+
+📌 هذا الأمر لا يحتاج أي شيء قبله أو بعده
+تكتبه وتضغط Enter فقط.</p>
+</div>
+
+      <h3>فتح ملف الحل بطريقة صحيحة</h3>
+      <div class="warn">
+        إذا كتبت:
+        <span class="kbd">start "" "sales_buy.sln"</span>
+        قد يعطي خطأ لأن “FilePath” صار فاضي.
+      </div>
+
+      <p>الأصح:</p>
+      <pre><code>Start-Process ".\sales_buy.sln"</code></pre>
+    </section>
+
+    <section id="lesson4" class="card">
+      <h2>درس 4: تشغيل البرنامج بدون Visual Studio</h2>
+      <p>
+        بعد Build (مرة واحدة فقط) سيكون لديك الملف:
+        <span class="kbd">sales_buy.exe</span>
+      </p>
+
+      <pre><code>$exe = "$env:USERPROFILE\source\repos\kenzyailla\mojahid-alzaher\sales_buy\bin\Debug\sales_buy.exe"
+Test-Path $exe
+Start-Process $exe</code></pre>
+
+      <div class="note">
+        <b>مهم:</b> إذا لم يوجد EXE فإما لم يتم Build بنجاح أو أن الإخراج في مسار آخر مثل:
+        <span class="kbd">bin\Release</span>
+      </div>
+
+      <h3>حل مشكلة QR DirectoryNotFoundException (الطريقة الصحيحة)</h3>
+      <p>بدل الاعتماد على وجود مجلد QR مسبقًا، خلي الكود ينشئه قبل الحفظ:</p>
+      <pre><code>// قبل FileStream
+string folder = Path.Combine(Environment.CurrentDirectory, "QR");
+Directory.CreateDirectory(folder);
+string filename = Path.Combine(folder, "QRCODE.jpg");</code></pre>
+    </section>
+
+    <section id="lesson5" class="card">
+      <h2>درس 5: فحص SQL Server + خدمة SQLEXPRESS</h2>
+
+      <h3>عرض خدمات SQL</h3>
+      <pre><code>Get-Service | Where-Object { $_.Name -like "MSSQL*" }</code></pre>
+
+      <h3>تأكد أن SQLEXPRESS يعمل</h3>
+      <pre><code>Get-Service MSSQL$SQLEXPRESS
+Start-Service MSSQL$SQLEXPRESS</code></pre>
+
+      <div class="warn">
+        إذا ظهر خطأ Attach في SSMS:
+        <br>
+        <b>Cannot attach a database with the same name…</b>
+        <br>
+        هذا يعني أن قاعدة البيانات موجودة بنفس الاسم بالفعل.
+        الحل: إمّا تستخدمها كما هي، أو تعطي اسم جديد عند Attach، أو تعمل Detach للقديمة (بحذر).
+      </div>
+    </section>
+
+    <section id="lesson6" class="card">
+      <h2>درس 6: فحص DevExpress (Registry + ملفات DLL)</h2>
+
+      <h3>فحص من Registry (مثل اللي عملته)</h3>
+      <pre><code>$paths = @(
+  "HKLM:\SOFTWARE\DevExpress",
+  "HKLM:\SOFTWARE\WOW6432Node\DevExpress"
+)
+
+foreach ($p in $paths) {
+  if (Test-Path $p) {
+    Write-Host "DevExpress موجود: $p"
+    Get-ChildItem $p | Select-Object PSChildName
+  }
+}</code></pre>
+
+      <h3>فحص وجود DLL المطلوبة (v24.1)</h3>
+      <pre><code>$dll = "DevExpress.XtraBars.v24.1.dll"
+
+$searchRoots = @(
+  "C:\Program Files\DevExpress",
+  "C:\Program Files (x86)\DevExpress",
+  "C:\Program Files",
+  "C:\Program Files (x86)"
+)
+
+foreach ($r in $searchRoots) {
+  if (Test-Path $r) {
+    Get-ChildItem $r -Recurse -Filter $dll -ErrorAction SilentlyContinue |
+      Select-Object FullName -First 10
+  }
+}</code></pre>
+
+      <div class="note">
+        إذا ظهر خطأ:
+        <b>Unable to resolve type 'DevExpress...v24.1'</b>
+        فهذا غالبًا يعني:
+        <ul>
+          <li>DevExpress غير مثبت بالكامل أو الإصدار مختلف</li>
+          <li>أو Visual Studio لا يرى الـ assemblies</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="lesson7" class="card">
+      <h2>درس 7: فحص Crystal Reports Runtime</h2>
+
+      <p>تفقد وجود Crystal Reports Runtime من البرامج المثبتة:</p>
+      <pre><code>Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue |
+  Where-Object { $_.DisplayName -match "Crystal Reports" } |
+  Select-Object DisplayName, DisplayVersion, Publisher |
+  Sort-Object DisplayName</code></pre>
+
+      <p>وأيضًا 32-bit:</p>
+      <pre><code>Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue |
+  Where-Object { $_.DisplayName -match "Crystal Reports" } |
+  Select-Object DisplayName, DisplayVersion, Publisher |
+  Sort-Object DisplayName</code></pre>
+    </section>
+
+    <section id="lesson8" class="card">
+      <h2>درس 8: تنظيف الجهاز (خفيف وآمن)</h2>
+
+      <div class="warn">
+        <b>ملاحظة:</b> لا أنصح بحذف Prefetch بالكامل. الأفضل تركه.
+      </div>
+
+      <pre><code># تنظيف TEMP للمستخدم
+Remove-Item "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+# تنظيف TEMP للويندوز
+Remove-Item "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+# تفريغ سلة المحذوفات
+Clear-RecycleBin -Force -ErrorAction SilentlyContinue
+
+# إصلاح بسيط لملفات النظام (اختياري وقد يأخذ وقت)
+Dism.exe /Online /Cleanup-Image /StartComponentCleanup | Out-Null</code></pre>
+
+      <div class="note">
+        أمر DISM AnalyzeComponentStore قد يأخذ وقت ويظهر كأنه “شُحطة تتحرك” — طبيعي.
+      </div>
+    </section>
+
+    <section id="lesson9" class="card">
+      <h2>سكربت شامل 1: Copy + Check + Run (تشغيل بدون Visual Studio)</h2>
+
+      <p>هذا السكربت يعمل التالي:</p>
+      <ul>
+        <li>يتأكد من وجود مشروعك</li>
+        <li>يتأكد من وجود exe</li>
+        <li>يشغل البرنامج مباشرة</li>
+      </ul>
+
+      <pre><code># === Run-SalesBuy.ps1 ===
+$projectRoot = "$env:USERPROFILE\source\repos\kenzyailla\mojahid-alzaher"
+$exePath = Join-Path $projectRoot "sales_buy\bin\Debug\sales_buy.exe"
+
+Write-Host "Starting Sales_Buy..." -ForegroundColor Cyan
+
+if (!(Test-Path $projectRoot)) {
+  Write-Host "Project path not found: $projectRoot" -ForegroundColor Red
+  exit
+}
+
+if (!(Test-Path $exePath)) {
+  Write-Host "Executable file not found:" -ForegroundColor Yellow
+  Write-Host $exePath -ForegroundColor Yellow
+  Write-Host "Build the project once on the main device." -ForegroundColor Gray
+  exit
+}
+
+Start-Process $exePath</code></pre>
+
+      <div class="note">
+        إذا تريد تشغيل Release بدل Debug غيّر:
+        <span class="kbd">bin\Debug</span> إلى <span class="kbd">bin\Release</span>
+      </div>
+    </section>
+
+    <section id="lesson10" class="card">
+      <h2>سكربت شامل 2: Clean + Speed (خفيف)</h2>
+
+      <pre><code># === Clean-Light.ps1 ===
+Write-Host "بدء تنظيف خفيف..." -ForegroundColor Cyan
+
+Remove-Item "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+Clear-RecycleBin -Force -ErrorAction SilentlyContinue
+
+Write-Host "تشغيل تنظيف مكونات ويندوز (قد يأخذ وقت)..." -ForegroundColor Yellow
+Dism.exe /Online /Cleanup-Image /StartComponentCleanup | Out-Null
+
+Write-Host "تم ✅" -ForegroundColor Green</code></pre>
+    </section>
+
+    <section id="lesson11" class="card">
+      <h2>ملاحظات مهمة (ClickOnce / Signing / نقل على فلاشة)</h2>
+
+      <div class="warn">
+        <b>Unable to find manifest signing certificate…</b><br>
+        هذا يظهر غالبًا مع ClickOnce أو عند تفعيل توقيع (Signing) بدون شهادة.
+      </div>
+
+      <h3>1) Sign the ClickOnce manifests</h3>
+      <p>إلغاء الصح عنها عادة يحل مشكلة الشهادة في التجارب.</p>
+
+      <h3>2) Sign the assembly</h3>
+      <p>
+        إذا ألغيتها: قد يفتح مشروع/نسخة أخرى بسبب اختلاف إعدادات أو مراجع.
+        الأفضل في النهاية يكون عندك خطة واضحة:
+      </p>
+      <ul>
+        <li>للنسخة التجريبية/النقل: ألغِ توقيع ClickOnce فقط</li>
+        <li>ولا تغيّر Assembly signing إلا إذا أنت تستخدم Strong Name فعلًا</li>
+      </ul>
+
+      <h3>3) تشغيل البرنامج من فلاشة على أي جهاز</h3>
+      <div class="note">
+        تشغيل exe من فلاشة “بدون Build” ممكن،
+        لكن لازال يحتاج على الجهاز:
+        <ul>
+          <li>Crystal Reports Runtime للطباعة</li>
+          <li>SQL Server إذا قاعدة البيانات محلية</li>
+          <li>وأحيانًا DevExpress Runtime/DLL إذا غير موجودة بجانب exe</li>
+        </ul>
+        الطريقة الصحيحة للتوزيع تكون عبر Setup/Installer أو ClickOnce مضبوط.
+      </div>
+    </section>
+
+    <section class="card footer">
+      <h2> مجاهد احمد عبدالله الظاهر   &  كنزي نور عيوني      &    ايلا فرحة عمري</h2>
+   
+    </section>
+  </div>
+</main>
+</body>
+</html>
